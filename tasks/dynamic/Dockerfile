@@ -1,7 +1,7 @@
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS test-tools
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS test-tools
 RUN apk add --no-cache wireguard-tools iptables iproute2 curl openssh-client sshpass nginx
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 RUN apk add --no-cache nginx openssh-server python3 curl iproute2 ca-certificates \
  && adduser -D -u 1000 -s /bin/ash demo \
  && echo 'demo:cybericebox' | chpasswd \
